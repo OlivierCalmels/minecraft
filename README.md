@@ -8,7 +8,7 @@ Site d'aide à la construction dans Minecraft : [oliviercalmels.github.io/minecr
 
 ## Ajouter une construction
 
-Le contenu est dans `js/donnees.js` (bases) `js/defense.js` (portes, escalators, TNT, tours, défense, maisons) et `js/idees.js` (signaux, cachettes, trajets, petites idées). `P` pose un bloc, `F` remplit une zone, `E` commence une étape. Dimensions, matériel, plans et vignettes sont calculés.
+Le contenu est dans `js/donnees.js` (bases) `js/defense.js` (portes, escalators, TNT, tours, défense, maisons) , `js/idees.js` (signaux, cachettes, trajets), `js/maison.js` (meubles, jardin, bâtiments) et `js/loisirs.js` (machines, pièges, élevages, jeux, véhicules). `P` pose un bloc, `F` remplit une zone, `E` commence une étape. Dimensions, matériel, plans et vignettes sont calculés.
 
 - `js/blocs.js` : blocs, textures (dessinées par le code) et modèles.
 - `js/simu.js` : simulateur de redstone, règles Java simplifiées.

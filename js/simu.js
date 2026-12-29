@@ -145,10 +145,11 @@ class Simu {
         case 'lampe': { const p = this.recoit(b) > 0; if (p) { this.met(b, 'on', true); b.fin = 0; } else if (b.on) { if (!b.fin) { b.fin = this.t + 4; this.dans(4, () => { }); } else if (this.t >= b.fin) { this.met(b, 'on', false); b.fin = 0; } } break; }
         case 'porte_fer': case 'porte_bois': { let p = this.recoit(b); for (const d of ['n', 's', 'e', 'w', 'u']) p = Math.max(p, this.depuis({ x: b.x, y: b.y + 1, z: b.z }, d)); if (this.pp(b, p)) this.met(b, 'on', p > 0); break; }
         case 'tnt': if (!b.on && !this.auRepos && this.recoit(b) > 0) this.allumer(b); else if (b.on) this.change = true; break;
-        case 'trappe': if (!b.fige) this.met(b, 'on', this.recoit(b) > 0); break;
+        case 'note': if (this.pp(b, this.recoit(b)) && b.alim && !this.auRepos) { b.coups = (b.coups || 0) + 1; b.on = true; this.change = true; this.dans(6, () => this.met(b, 'on', false)); } break;
+        case 'portillon': case 'trappe': if (!b.fige) this.met(b, 'on', this.recoit(b) > 0); break;
         case 'cloche': if (this.pp(b, this.recoit(b)) && b.alim && !this.auRepos) { this.met(b, 'on', true); this.dans(10, () => this.met(b, 'on', false)); b.coups = (b.coups || 0) + 1; } break;
         case 'entonnoir': this.met(b, 'on', this.recoit(b) > 0); break;
-        case 'distributeur': if (this.pp(b, Math.max(this.recoit(b), this.recoit({ x: b.x, y: b.y + 1, z: b.z }, 'd'))) && b.alim && !this.auRepos) { b.tire = !b.tire; b.tirs = (b.tirs || 0) + 1; b.flash = !b.jet; this.dans(5, () => { b.flash = false; this.change = true; }); this.change = true; if (b.tire) for (const o of this.flot(b)) { const n = this.m.get(this.k(o.x, o.y, o.z)); if (n) this.casser(n); } } break;
+        case 'distributeur': case 'dropper': if (this.pp(b, Math.max(this.recoit(b), this.recoit({ x: b.x, y: b.y + 1, z: b.z }, 'd'))) && b.alim && !this.auRepos) { b.tire = !b.tire; b.tirs = (b.tirs || 0) + 1; b.flash = !b.jet; this.dans(5, () => { b.flash = false; this.change = true; }); this.change = true; if (b.tire) for (const o of this.flot(b)) { const n = this.m.get(this.k(o.x, o.y, o.z)); if (n) this.casser(n); } } break;
         case 'ampoule': if (this.pp(b, this.recoit(b)) && b.alim && !this.auRepos) this.met(b, 'on', !b.on); break;
         case 'crochet': { const d = OPP[b.at]; let on = false, n = this.v(b, d), i = 1; while (n?.t === 'fil' && i <= 41) { on ||= n.on; n = this.v(b, d, ++i); } this.met(b, 'on', !!on && n?.t === 'crochet'); break; }
       }
@@ -185,6 +186,7 @@ class Simu {
       case 'levier': b.on = !b.on; return b.on ? 'Levier allumé' : 'Levier éteint';
       case 'bouton': return un(20, 'Bouton appuyé pendant 1 seconde');
       case 'coffre_piege': return un(20, 'Quelqu’un ouvre le coffre');
+      case 'note': b.coups = (b.coups || 0) + 1; return un(6, 'Une note');
       case 'cloche': b.coups = (b.coups || 0) + 1; return un(10, 'Ding !');
       case 'plaque': return un(20, 'Quelqu’un marche sur la plaque');
       case 'fil': return un(20, 'Quelqu’un passe dans la ficelle');
