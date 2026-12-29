@@ -57,6 +57,44 @@ const BLOCS = {
   rail: { nom: 'Rails', en: 'Rail', pose: 1, el: 'rails' },
   rail_prop: { nom: 'Rails de propulsion', en: 'Powered Rail', pose: 1, el: 'rails' },
   rail_detect: { nom: 'Rails détecteurs', en: 'Detector Rail', pose: 1, el: 'rails', touche: 1 },
+  tnt: { nom: 'TNT', en: 'TNT', plein: 1 },
+  bibli: { nom: 'Bibliothèque', en: 'Bookshelf', plein: 1, c: 1 },
+  fer: { nom: 'Bloc de fer', en: 'Block of Iron', plein: 1, c: 1 },
+  neige: { nom: 'Bloc de neige', en: 'Snow Block', plein: 1, c: 1 },
+  poudreuse: { nom: 'Neige poudreuse (seau)', en: 'Powder Snow', plein: 1 },
+  citrouille: { nom: 'Citrouille sculptée', en: 'Carved Pumpkin', plein: 1, c: 1, casse: 1, f: 'Visage vers' },
+  glace: { nom: 'Glace bleue', en: 'Blue Ice', plein: 1, c: 1 },
+  sable: { nom: 'Sable', en: 'Sand', plein: 1, c: 1 },
+  laine: { nom: 'Laine', en: 'Wool', plein: 1, c: 1 },
+  cactus: { nom: 'Cactus', en: 'Cactus', casse: 1 },
+  baies: { nom: 'Buisson à baies sucrées', en: 'Sweet Berry Bush', casse: 1 },
+  lave: { nom: 'Lave (seau)', en: 'Lava', liquide: 1, casse: 1 },
+  lave_c: { nom: 'Lave qui coule', en: 'Flowing lava', liquide: 1, casse: 1, auto: 1 },
+  trappe: { nom: 'Trappe en bois', en: 'Wooden Trapdoor', el: 'porte' },
+  echelle: { nom: 'Échelle', en: 'Ladder', casse: 1 },
+  cloche: { nom: 'Cloche', en: 'Bell', casse: 1, touche: 1 },
+  coffre_piege: { nom: 'Coffre piégé', en: 'Trapped Chest', fixe: 1, touche: 1, f: 'Façade vers' },
+  monstre: { nom: 'Place d’un monstre', en: 'Mob', fixe: 1, auto: 1 },
+  bateau: { nom: 'Bateau', en: 'Boat' },
+  buche: { nom: 'Bûche de chêne noir', en: 'Dark Oak Log', plein: 1, c: 1 },
+  sombre: { nom: 'Planches de chêne noir', en: 'Dark Oak Planks', plein: 1, c: 1 },
+  blanc_b: { nom: 'Béton blanc', en: 'White Concrete', plein: 1, c: 1 },
+  rouge_b: { nom: 'Béton rouge', en: 'Red Concrete', plein: 1, c: 1 },
+  feuilles: { nom: 'Feuilles', en: 'Leaves' },
+  fleur: { nom: 'Fleur, au choix', en: 'Flower', casse: 1 },
+  lanterne: { nom: 'Lanterne', en: 'Lantern', casse: 1 },
+  escalier: { nom: 'Escalier en chêne noir', en: 'Dark Oak Stairs', f: 'Dossier vers' },
+  escalier_p: { nom: 'Escalier en pierre taillée', en: 'Stone Brick Stairs', f: 'Dossier vers' },
+  dalle_s: { nom: 'Dalle en chêne noir', en: 'Dark Oak Slab' },
+  tapis: { nom: 'Tapis rouge', en: 'Red Carpet', casse: 1 },
+  feu: { nom: 'Feu de camp', en: 'Campfire', fixe: 1 },
+  tableau: { nom: 'Tableau', en: 'Painting', casse: 1 },
+  panneau: { nom: 'Panneau', en: 'Sign', casse: 1 },
+  balise: { nom: 'Balise', en: 'Beacon', fixe: 1 },
+  rayon: { nom: 'Rayon de la balise', en: 'Beacon beam', auto: 1 },
+  vitrail: { nom: 'Verre coloré', en: 'Stained Glass' },
+  portail: { nom: 'Portail du Nether', en: 'Nether Portal', auto: 1, fixe: 1 },
+  enchant: { nom: 'Table d’enchantement', en: 'Enchanting Table', fixe: 1 },
   generateur: { nom: 'Générateur de monstres', en: 'Monster Spawner', fixe: 1, auto: 1 },
 };
 
@@ -139,6 +177,34 @@ function dessinerAtlas() {
   tuile('sculk', t => { t.bruit(['#0d2b35', '#113641', '#0a222b']); for (let k = 0; k < 10; k++) t.p(t.r() * 15 | 0, t.r() * 15 | 0, '#2bb8b0'); });
   tuile('fil', t => { t.p(0, 7, '#f4f4f4', 16, 1); });
   tuile('generateur', t => { for (let a = 0; a < 16; a++) for (let b = 0; b < 16; b++) if (a % 4 == 0 || b % 4 == 0 || a == 15 || b == 15) t.p(a, b, (a + b) % 3 ? '#22303d' : '#304455'); t.p(6, 6, '#e06a26', 3, 3); });
+  tuile('tnt', t => { t.bruit(['#c8341f', '#d13d27', '#bd2e1a']); for (const x of [3, 7, 11, 15]) t.p(x, 0, '#8f2212', 1, 16); t.p(0, 5, '#efe9dd', 16, 6); t.p(2, 7, '#2a2624', 3, 2); t.p(7, 7, '#2a2624', 2, 2); t.p(11, 7, '#2a2624', 3, 2); });
+  tuile('tnt_haut', t => { t.bruit(['#d8c9a6', '#cfbf9a']); for (const x of [2, 7, 12]) for (const y of [2, 7, 12]) t.p(x, y, '#b03320', 3, 3); t.p(7, 7, '#2a2624', 2, 2); });
+  tuile('blanc', t => t.p(0, 0, '#ffffff', 16, 16));
+  tuile('bibli', t => { planches(t); for (const y of [1, 9]) { t.p(1, y, '#3d2a14', 14, 6); let x = 1; while (x < 14) { const l = 1 + (t.r() * 2 | 0); t.p(x, y + (t.r() * 2 | 0), ['#8b2f2a', '#2f5d8b', '#3f7a45', '#a8802c', '#6a4a86'][t.r() * 5 | 0], l, 5); x += l + (t.r() < .3 ? 1 : 0); } t.p(1, y + 6, '#b48a50', 14, 1); } });
+  tuile('neige', t => t.bruit(['#f4f8fa', '#eaf1f5', '#ffffff']));
+  tuile('poudreuse', t => { t.bruit(['#f4f8fa', '#e2edf3', '#ffffff']); for (let k = 0; k < 14; k++) t.p(t.r() * 16 | 0, t.r() * 16 | 0, '#b9d4e2'); });
+  tuile('citrouille', t => { t.bruit(['#d3802a', '#dc8a33', '#c97623']); for (const x of [0, 5, 10, 15]) t.p(x, 0, '#a85c17', 1, 16); });
+  tuile('citrouille_face', t => { t.bruit(['#d3802a', '#dc8a33', '#c97623']); t.p(3, 5, '#33190a', 3, 2); t.p(10, 5, '#33190a', 3, 2); t.p(4, 10, '#33190a', 8, 2); t.p(6, 9, '#33190a', 1, 1); });
+  tuile('glace', t => { t.bruit(['#74a8f5', '#7db0f8', '#6a9ef0']); t.p(2, 3, '#a9ccfd', 5, 1); t.p(8, 9, '#a9ccfd', 6, 1); t.p(4, 13, '#a9ccfd', 4, 1); });
+  tuile('sable', t => t.bruit(['#dccf9f', '#d6c896', '#e3d7ab']));
+  tuile('laine', t => { t.bruit(['#e7e9ea', '#dfe2e3']); for (let y = 0; y < 16; y += 4) t.p(y % 8 ? 0 : 8, y, '#ced2d4', 8, 1); });
+  tuile('cactus_t', t => { t.bruit(['#4f8a35', '#5a963e']); for (const x of [2, 7, 12]) t.p(x, 0, '#3a6b26', 1, 16); for (let k = 0; k < 9; k++) t.p(t.r() * 16 | 0, t.r() * 16 | 0, '#e8edd2'); });
+  tuile('baies_t', t => { for (let k = 0; k < 46; k++) t.p(t.r() * 14 | 0, 3 + t.r() * 12 | 0, t.r() < .5 ? '#3f7a35' : '#57964a', 2, 1); for (const [x, y] of [[3, 7], [9, 5], [12, 10], [6, 12]]) t.p(x, y, '#c9252d', 2, 2); });
+  tuile('lave_t', t => { t.bruit(['#d9560f', '#e26a16', '#cf4a0b']); for (let k = 0; k < 7; k++) t.p(t.r() * 12 | 0, t.r() * 16 | 0, '#f9b83c', 4, 1); });
+  tuile('trappe_t', t => { planches(t); t.cadre('#6a4d28', '#6a4d28'); t.p(4, 4, '#3d2a14', 3, 3); t.p(9, 4, '#3d2a14', 3, 3); t.p(4, 9, '#3d2a14', 3, 3); t.p(9, 9, '#3d2a14', 3, 3); });
+  tuile('echelle_t', t => { for (const x of [2, 12]) t.p(x, 0, '#8d6a3b', 2, 16); for (const y of [1, 5, 9, 13]) t.p(1, y, '#b48a50', 14, 2); });
+  tuile('buche', t => { t.bruit(['#4a3520', '#533c25', '#40301c']); for (const x of [2, 6, 9, 13]) t.p(x, 0, '#33240f', 1, 16); });
+  tuile('buche_bout', t => { t.bruit(['#5a4022', '#634828']); t.cadre('#40301c', '#33240f'); t.cadre('#47311a', '#47311a', 4, 4, 8, 8); });
+  tuile('sombre', t => { t.bruit(['#4f3519', '#573b1d', '#482f16']); for (const y of [3, 7, 11, 15]) t.p(0, y, '#33210d', 16); });
+  tuile('blanc_b', t => t.bruit(['#e6e9ea', '#e9eced', '#e3e6e8']));
+  tuile('rouge_b', t => t.bruit(['#b52a22', '#ba2e26', '#ae261f']));
+  tuile('feuilles', t => { for (let a = 0; a < 16; a++) for (let b = 0; b < 16; b++) if (t.r() < .86) t.p(a, b, ['#3f7a30', '#4b8a3a', '#356a28'][t.r() * 3 | 0]); });
+  tuile('fleur_t', t => { t.p(7, 8, '#4b8a3a', 2, 8); t.p(5, 11, '#4b8a3a', 2, 1); t.p(5, 3, '#e8577d', 6, 5); t.p(7, 2, '#e8577d', 2, 7); t.p(7, 5, '#ffd95a', 2, 2); });
+  tuile('tableau_t', t => { t.p(0, 0, '#7d5c31', 16, 16); t.p(1, 1, '#9cc7de', 14, 8); t.p(1, 9, '#5f9a4a', 14, 6); t.p(10, 3, '#ffe27a', 3, 3); t.p(3, 6, '#7a8a96', 5, 3); t.p(4, 5, '#8c9ca8', 3, 1); });
+  tuile('vitrail_t', t => { t.bruit(['#5fc3e8', '#55b8de']); t.cadre('#a5e0f5', '#3a93b6'); });
+  tuile('portail_t', t => { t.bruit(['#7a2fc4', '#8b3fd6', '#6824ab']); for (let k = 0; k < 9; k++) t.p(t.r() * 13 | 0, t.r() * 16 | 0, '#b988ee', 3, 1); });
+  tuile('enchant_h', t => { t.bruit(['#8f1f24', '#a0262b']); t.cadre('#17111f', '#17111f'); t.p(5, 5, '#5fd8d0', 6, 6); });
+  tuile('or', t => t.bruit(['#e9b935', '#f2c94c', '#dcab28']));
   return T;
 }
 
@@ -150,15 +216,46 @@ const croix = t => [{ b: [0, 0, 5, 16, 16, 5.01], t }, { b: [0, 0, 11, 16, 16, 1
 function modele(b, simu) {
   const f = b.f ?? 's', on = b.on ? 1 : 0;
   const S = l => ({ l, r: tourS[f] }), U = l => ({ l, r: tourU[f] }), Z = l => ({ l, r: tourS.s });
-  const rail = t => ({ l: [{ b: [0, 0, 0, 16, 1, 16], t: { u: t, d: t }, seul: 'ud' }], r: tourS[b.f === 'e' || b.f === 'w' ? 'e' : 's'] });
+  const rail = t => b.pente ? ({ l: [0, 1, 2, 3].map(i => ({ b: [0, i * 4, 12 - i * 4, 16, i * 4 + 1, 16 - i * 4], t: { u: t, _: 'manche' } })), r: tourS[OPP[b.f]] }) : ({ l: [{ b: [0, 0, 0, 16, 1, 16], t: { u: t, d: t }, seul: 'ud' }], r: tourS[b.f === 'e' || b.f === 'w' ? 'e' : 's'] });
   switch (b.t) {
+    case 'tableau': return S([{ b: [0, 0, 0, 16, 32, 1], t: 'tableau_t', u2: 1 }]);
+    case 'panneau': return S([{ b: [0, 4, 0, 16, 12, 2], t: 'planche' }]);
+    case 'balise': return Z([{ b: [0, 0, 0, 16, 16, 16], t: 'verre' }, { b: [1, 0, 1, 15, 3, 15], t: 'obsidienne' }, { b: [4, 3, 4, 12, 12, 12], t: 'vitrail_t', vif: 1 }]);
+    case 'rayon': return Z([{ b: [5, 0, 5, 11, 16, 11], t: 'vitrail_t', vif: 1, eau: 1 }]);
+    case 'vitrail': return Z([{ b: [0, 0, 0, 16, 16, 16], t: 'vitrail_t', eau: 1 }]);
+    case 'portail': return S([{ b: [0, 0, 6, 16, 16, 10], t: 'portail_t', vif: 1, eau: 1 }]);
+    case 'enchant': return Z([{ b: [0, 0, 0, 16, 12, 16], t: { u: 'enchant_h', _: 'obsidienne' } }, { b: [3, 14, 5, 13, 16, 11], t: 'blanc' }]);
+    case 'buche': { const l = [C({ u: 'buche_bout', d: 'buche_bout', _: 'buche' })]; return b.axe ? { l, r: tourU[b.axe] } : Z(l); }
+    case 'feuilles': return Z([C('feuilles')]);
+    case 'fleur': return Z([{ b: [0, 0, 8, 16, 16, 8.01], t: 'fleur_t' }, { b: [8, 0, 0, 8.01, 16, 16], t: 'fleur_t' }]);
+    case 'lanterne': { const h = b.pend ? 5 : 0; return Z([{ b: [5, h, 5, 11, h + 7, 11], t: 'lampe1', vif: 1 }, { b: [6, h + 7, 6, 10, h + 9, 10], t: 'noir' }, ...(b.pend ? [{ b: [7.5, 14, 7.5, 8.5, 16, 8.5], t: 'noir' }] : [])]); }
+    case 'escalier': case 'escalier_p': { const t = b.t === 'escalier' ? 'sombre' : 'brique', y = b.inv ? 8 : 0; return S([{ b: [0, y, 0, 16, y + 8, 16], t }, { b: [0, 8 - y, 8, 16, 16 - y, 16], t }]); }
+    case 'dalle_s': return Z([{ b: b.haute ? [0, 8, 0, 16, 16, 16] : [0, 0, 0, 16, 8, 16], t: 'sombre' }]);
+    case 'tapis': return Z([{ b: [0, 0, 0, 16, 1, 16], t: 'rouge_b' }]);
+    case 'feu': return Z([{ b: [0, 0, 1, 16, 4, 5], t: 'buche' }, { b: [0, 0, 11, 16, 4, 15], t: 'buche' }, { b: [1, 3, 0, 5, 7, 16], t: 'buche' }, { b: [11, 3, 0, 15, 7, 16], t: 'buche' }, { b: [5, 4, 5, 11, 13, 11], t: 'lave_t', vif: 1 }]);
+    case 'tnt': return Z([C(b.on && simu && simu.t % 8 < 4 ? 'blanc' : { u: 'tnt_haut', d: 'tnt_haut', _: 'tnt' })]);
+    case 'bibli': return Z([C({ u: 'planche', d: 'planche', _: 'bibli' })]);
+    case 'citrouille': return S([C({ s: 'citrouille_face', _: 'citrouille' })]);
+    case 'cactus': return Z([{ b: [1, 0, 1, 15, 16, 15], t: 'cactus_t' }]);
+    case 'baies': return Z(croix('baies_t'));
+    case 'lave': case 'lave_c': return Z([{ b: [0, 0, 0, 16, b.h ?? 14, 16], t: 'lave_t', vif: 1 }]);
+    case 'trappe': return S([{ b: b.on ? [0, 0, 13, 16, 16, 16] : [0, b.basse ? 0 : 13, 0, 16, b.basse ? 3 : 16, 16], t: 'trappe_t' }]);
+    case 'echelle': return { l: [{ b: [0, 0, 14.9, 16, 16, 15], t: 'echelle_t' }], r: tourS[b.at] };
+    case 'cloche': return Z([{ b: [1, 13, 7, 15, 15, 9], t: 'planche' }, { b: on ? [6, 4, 5, 12, 12, 11] : [5, 4, 5, 11, 12, 11], t: 'or' }, { b: on ? [5, 3, 4, 13, 5, 12] : [4, 3, 4, 12, 5, 12], t: 'or' }]);
+    case 'coffre_piege': return S([{ b: [1, 0, 1, 15, 14, 15], t: { s: 'coffre_face', _: 'coffre' } }, { b: [7, 7, 15, 9, 11, 16], t: 'torche_on' }]);
+    case 'monstre': return Z([{ b: [4, 0, 4, 12, 3, 12], t: 'cible_haut' }, { b: [6, 3, 6, 10, 17, 10], t: 'noir' }, { b: [4, 17, 4, 12, 25, 12], t: 'noir' }, { b: [5, 20, 12, 7, 22, 12.4], t: 'torche_on', vif: 1 }, { b: [9, 20, 12, 11, 22, 12.4], t: 'torche_on', vif: 1 }]);
+    case 'bateau': return Z([{ b: [1, 0, 2, 15, 3, 14], t: 'planche' }, { b: [1, 3, 0, 15, 8, 2], t: 'planche' }, { b: [1, 3, 14, 15, 8, 16], t: 'planche' }, { b: [-1, 3, 2, 1, 8, 14], t: 'planche' }, { b: [15, 3, 2, 17, 8, 14], t: 'planche' }]);
     case 'herbe': return Z([C({ u: 'herbe_haut', d: 'terre', _: 'herbe_cote' })]);
     case 'terre_labouree': return Z([{ b: [0, 0, 0, 16, 15, 16], t: { u: 'laboure', _: 'terre' } }]);
     case 'eau': case 'courant': return Z([{ b: [0, 0, 0, 16, b.h ?? 14, 16], t: 'eau', eau: 1 }]);
     case 'dalle': return Z([{ b: b.haute ? [0, 8, 0, 16, 16, 16] : [0, 0, 0, 16, 8, 16], t: 'dalle' }]);
     case 'dalle_eau': return Z([{ b: [0, 8, 0, 16, 16, 16], t: 'dalle' }, { b: [0.1, 0, 0.1, 15.9, 8, 15.9], t: 'eau', eau: 1 }]);
     case 'ble': return Z(croix('ble')); case 'canne': return Z(croix('canne')); case 'tige': return Z(croix('tige').slice(0, 1).map(q => ({ ...q, b: [0, 0, 8, 16, 16, 8.01] })).concat({ b: [8, 0, 0, 8.01, 16, 16], t: 'tige' }));
-    case 'barriere': return Z([{ b: [6, 0, 6, 10, 16, 10], t: 'planche' }]);
+    case 'barriere': {
+      const l = [{ b: [6, 0, 6, 10, 16, 10], t: 'planche' }], bras = { n: [7, 0, 9, 6], s: [7, 10, 9, 16], w: [0, 7, 6, 9], e: [10, 7, 16, 9] };
+      for (const d in bras) { const n = simu?.v(b, d), [x0, z0, x1, z1] = bras[d]; if (n && (n.t === 'barriere' || BLOCS[n.t].plein)) for (const y of [6, 12]) l.push({ b: [x0, y, z0, x1, y + 3, z1], t: 'planche' }); }
+      return Z(l);
+    }
     case 'porte_bois': case 'porte_fer': return S(on ? [{ b: [0, 0, 0, 3, 32, 16], t: b.t, u2: 1 }] : [{ b: [0, 0, 13, 16, 32, 16], t: b.t, u2: 1 }]);
     case 'poudre': {
       const k = b.force || b.p || 0, tint = k ? [0.42 + k * 0.038, 0.03 + k * 0.006, 0.02] : [0.3, 0.02, 0.02], c = simu ? simu.branches(b) : {}, l = [{ b: [5, 0, 5, 11, 0.6, 11], t: 'poudre', tint }];
@@ -182,7 +279,7 @@ function modele(b, simu) {
     case 'piston': case 'piston_collant': { const c = b.t === 'piston' ? 'piston_tete' : 'piston_tete_c'; return U(b.ext ? [{ b: [0, 0, 0, 16, 12, 16], t: { u: 'piston_int', d: 'piston_dos', _: 'piston_cote' }, dec: 4 }] : [C({ u: c, d: 'piston_dos', _: 'piston_cote' })]); }
     case 'tete': return U([{ b: [0, 12, 0, 16, 16, 16], t: { u: b.collant ? 'piston_tete_c' : 'piston_tete', d: 'piston_tete', _: 'planche' } }, { b: [6, -4, 6, 10, 12, 10], t: 'manche' }]);
     case 'observateur': return S([C({ s: 'obs_face', n: 'obs_dos' + on, u: 'obs_haut', d: 'obs_haut', _: 'obs_cote' })]);
-    case 'distributeur': return S([C({ s: 'distrib', _: 'four_cote' })]);
+    case 'distributeur': return S([C({ s: 'distrib', _: 'four_cote' }), ...(b.flash ? [b.objet === 'tnt' ? { b: [2, 2, 17, 14, 14, 29], t: 'tnt' } : { b: [7, 7, 17, 9, 9, 30], t: b.objet ? 'fer' : 'manche' }] : [])]);
     case 'four': return S([C({ s: 'four_face', _: 'four_cote' })]);
     case 'entonnoir': {
       const l = [{ b: [0, 11, 0, 16, 16, 2], t: 'entonnoir' }, { b: [0, 11, 14, 16, 16, 16], t: 'entonnoir' }, { b: [0, 11, 2, 2, 16, 14], t: 'entonnoir' }, { b: [14, 11, 2, 16, 16, 14], t: 'entonnoir' }, { b: [0, 10, 0, 16, 11, 16], t: 'entonnoir' }, { b: [4, 4, 4, 12, 10, 12], t: 'entonnoir' }];
@@ -228,7 +325,7 @@ function mailler(blocs, simu) {
           const x = a ? x1 : x0, y = h ? y1 : y0, z = e ? z1 : z0, v = m.r([x / 16 - .5, y / 16 - .5, z / 16 - .5]);
           g.pos.push(v[0] + .5 + ox, v[1] + .5 + oy, v[2] + .5 + oz);
           let U = d === 'n' || d === 's' || d === 'u' || d === 'd' ? (d === 'n' ? 16 - x : x) : (d === 'e' ? 16 - z : z), V = d === 'u' || d === 'd' ? z : 16 - (q.u2 ? y / 2 : y + (q.dec || 0));
-          U = Math.min(15.96, Math.max(.04, U)); V = Math.min(15.96, Math.max(.04, V));
+          U = Math.min(15.75, Math.max(.25, U)); V = Math.min(15.75, Math.max(.25, V));
           g.uv.push((tx + U / 16) / 16, 1 - (ty + V / 16) / 16); g.col.push(c[0] * s, c[1] * s, c[2] * s);
         }
         g.idx.push(n, n + 1, n + 2, n, n + 2, n + 3); g.ref.push(b);
@@ -240,9 +337,9 @@ function mailler(blocs, simu) {
 /* Phrase d'orientation montrée dans la fiche et la notice. */
 function orientation(b) {
   const i = BLOCS[b.t]; if (!i) return '';
-  if (b.t === 'dalle') return b.haute ? 'Moitié haute' : 'Moitié basse';
-  if (['torche', 'levier', 'bouton', 'crochet'].includes(b.t)) return (b.at ?? 'd') === 'd' ? 'Posé sur le bloc du dessous' : `Accroché au bloc côté ${{ n: 'nord', s: 'sud', e: 'est', w: 'ouest', u: 'plafond' }[b.at]}`;
+  if (b.t === 'dalle' || b.t === 'dalle_s') return b.haute ? 'Moitié haute' : 'Moitié basse';
+  if (['torche', 'levier', 'bouton', 'crochet', 'echelle'].includes(b.t)) return (b.at ?? 'd') === 'd' ? 'Posé sur le bloc du dessous' : `Accroché au bloc côté ${{ n: 'nord', s: 'sud', e: 'est', w: 'ouest', u: 'plafond' }[b.at]}`;
   if (b.t === 'capteur') return b.inv ? 'Mode nuit (bleuté)' : 'Mode jour';
-  return i.f ? `${i.f} ${VERS[b.f ?? (b.t === 'entonnoir' ? 'd' : 's')]}` + (b.t === 'repeteur' ? `, réglé sur ${b.delai ?? 1}` : '') + (b.t === 'comparateur' ? (b.moins ? ', mode soustraction' : ', mode comparaison') : '') : '';
+  return i.f ? `${i.f} ${VERS[b.f ?? (b.t === 'entonnoir' ? 'd' : 's')]}` + (b.t === 'repeteur' ? `, réglé sur ${b.delai ?? 1}` : '') + (b.inv && b.t.startsWith('escalier') ? ', à l’envers' : '') + (b.t === 'comparateur' ? (b.moins ? ', mode soustraction' : ', mode comparaison') : '') : '';
 }
 if (typeof module !== 'undefined') module.exports = { BLOCS, DIRS, OPP, orientation };

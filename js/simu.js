@@ -6,7 +6,7 @@ class Simu {
       const b = { ...o };
       if (b.t === 'torche') b.on = b.on ?? true;
       if (b.t === 'capteur') { b.nuit = !!b.nuit; b.p = b.nuit === !!b.inv ? 15 : 0; }
-      if (b.wagon) this.wagons.push({ t: 'wagon', x: b.x, y: b.y, z: b.z, v: 0, dx: 0 });
+      if (b.wagon) this.wagons.push({ t: 'wagon', x: b.x, yi: b.y, y: b.y, z: b.z, v: 0, dx: 0 });
       this.m.set(this.k(b.x, b.y, b.z), b);
       if (BLOCS[b.t].haut) b.bas = true;
     }
@@ -21,8 +21,8 @@ class Simu {
   liste() { return [...this.m.values(), ...this.wagons, ...[...this.m.values()].filter(b => b.tire).flatMap(b => this.flot(b))]; }
   /* Eau versée par un distributeur : jet = longueur, large = s'étale d'un bloc de chaque côté. */
   flot(b) {
-    const [x, , z] = DIRS[b.f], l = [];
-    for (let i = 1; i <= (b.jet || 0); i++) for (const c of b.large ? [0, -1, 1] : [0]) { const o = { t: 'courant', x: b.x + x * i + z * c, y: b.y, z: b.z + z * i + x * c, h: 14 - i * 1.6 - Math.abs(c) }, n = this.m.get(this.k(o.x, o.y, o.z)); if (!n || n.t === 'ble') l.push(o); }
+    const [x, h, z] = DIRS[b.f], l = [], T = b.fluide === 'lave' ? 'lave_c' : 'courant';
+    for (let i = 1; i <= (b.jet || 0); i++) for (const c of b.large ? [0, -1, 1] : [0]) { const o = { t: T, x: b.x + x * i + z * c, y: b.y + h * i, z: b.z + z * i + x * c, h: h ? 16 : 14 - i * 1.6 - Math.abs(c) }, n = this.m.get(this.k(o.x, o.y, o.z)); if (!n || n.t === 'ble') l.push(o); }
     return l;
   }
 
@@ -50,7 +50,7 @@ class Simu {
     switch (n.t) {
       case 'bloc_redstone': return fort ? 0 : 15;
       case 'levier': case 'bouton': case 'crochet': return n.on && (!fort || d === (n.at ?? 'd')) ? 15 : 0;
-      case 'plaque': case 'rail_detect': return n.on && (!fort || d === 'd') ? 15 : 0;
+      case 'plaque': case 'rail_detect': case 'coffre_piege': return n.on && (!fort || d === 'd') ? 15 : 0;
       case 'torche': return n.on && (fort ? d === 'u' : d !== (n.at ?? 'd')) ? 15 : 0;
       case 'repeteur': return n.on && d === n.f ? 15 : 0;
       case 'comparateur': return d === n.f ? n.p || 0 : 0;
@@ -144,8 +144,11 @@ class Simu {
         case 'piston': case 'piston_collant': this.piston(b); break;
         case 'lampe': { const p = this.recoit(b) > 0; if (p) { this.met(b, 'on', true); b.fin = 0; } else if (b.on) { if (!b.fin) { b.fin = this.t + 4; this.dans(4, () => { }); } else if (this.t >= b.fin) { this.met(b, 'on', false); b.fin = 0; } } break; }
         case 'porte_fer': case 'porte_bois': { let p = this.recoit(b); for (const d of ['n', 's', 'e', 'w', 'u']) p = Math.max(p, this.depuis({ x: b.x, y: b.y + 1, z: b.z }, d)); if (this.pp(b, p)) this.met(b, 'on', p > 0); break; }
+        case 'tnt': if (!b.on && !this.auRepos && this.recoit(b) > 0) this.allumer(b); else if (b.on) this.change = true; break;
+        case 'trappe': if (!b.fige) this.met(b, 'on', this.recoit(b) > 0); break;
+        case 'cloche': if (this.pp(b, this.recoit(b)) && b.alim && !this.auRepos) { this.met(b, 'on', true); this.dans(10, () => this.met(b, 'on', false)); b.coups = (b.coups || 0) + 1; } break;
         case 'entonnoir': this.met(b, 'on', this.recoit(b) > 0); break;
-        case 'distributeur': if (this.pp(b, Math.max(this.recoit(b), this.recoit({ x: b.x, y: b.y + 1, z: b.z }, 'd'))) && b.alim && !this.auRepos) { b.tire = !b.tire; this.change = true; if (b.tire) for (const o of this.flot(b)) { const n = this.m.get(this.k(o.x, o.y, o.z)); if (n) this.casser(n); } } break;
+        case 'distributeur': if (this.pp(b, Math.max(this.recoit(b), this.recoit({ x: b.x, y: b.y + 1, z: b.z }, 'd'))) && b.alim && !this.auRepos) { b.tire = !b.tire; b.tirs = (b.tirs || 0) + 1; b.flash = !b.jet; this.dans(5, () => { b.flash = false; this.change = true; }); this.change = true; if (b.tire) for (const o of this.flot(b)) { const n = this.m.get(this.k(o.x, o.y, o.z)); if (n) this.casser(n); } } break;
         case 'ampoule': if (this.pp(b, this.recoit(b)) && b.alim && !this.auRepos) this.met(b, 'on', !b.on); break;
         case 'crochet': { const d = OPP[b.at]; let on = false, n = this.v(b, d), i = 1; while (n?.t === 'fil' && i <= 41) { on ||= n.on; n = this.v(b, d, ++i); } this.met(b, 'on', !!on && n?.t === 'crochet'); break; }
       }
@@ -154,6 +157,8 @@ class Simu {
     this.calme = this.change || this.ev.length || this.wagons.some(w => w.v) ? 0 : (this.calme || 0) + 1;
     return this.change;
   }
+  /* TNT : mèche de 4 s, puis elle disparaît et allume les TNT proches. Les dégâts ne sont pas simulés. */
+  allumer(b, n = 80) { b.on = true; this.change = true; this.dans(n, () => { this.m.delete(this.k(b.x, b.y, b.z)); this.change = true; this.boums = (this.boums || 0) + 1; for (const c of this.m.values()) if (c.t === 'tnt' && !c.on && Math.hypot(c.x - b.x, c.y - b.y, c.z - b.z) < 4.5) this.allumer(c, 12); }); }
   pp(b, p) { const a = p > 0; if (!!b.alim === a) return false; b.alim = a; return true; }
   rails() {
     const l = [...this.m.values()].filter(b => b.t === 'rail_prop'); if (!l.length) return;
@@ -162,7 +167,7 @@ class Simu {
   }
   rouler() { // wagonnets le long de l'axe est-ouest
     for (const w of this.wagons) {
-      const r = this.m.get(this.k(Math.round(w.x), w.y, w.z));
+      let r; for (const d of [0, 1, -1]) { const q = this.m.get(this.k(Math.round(w.x), w.yi + d, w.z)); if (q?.t.startsWith('rail')) { r = q; w.yi = q.y; break; } } w.y = w.yi + (r?.pente ? Math.max(0, Math.min(1, w.x + .5 - r.x)) : 0);
       if (!w.v) { if (r?.t === 'rail_prop' && r.on) w.v = this.cond(this.v(r, 'w')) ? .15 : this.cond(this.v(r, 'e')) ? -.15 : 0; }
       else {
         if (r?.t === 'rail_prop') { if (r.on) w.v = Math.sign(w.v) * Math.min(.4, Math.abs(w.v) + .06); else { const c = Math.round(w.x); if ((c - w.x) * w.v <= 0) { w.v = 0; w.x = c; } } }
@@ -179,6 +184,8 @@ class Simu {
     switch (b.t) {
       case 'levier': b.on = !b.on; return b.on ? 'Levier allumé' : 'Levier éteint';
       case 'bouton': return un(20, 'Bouton appuyé pendant 1 seconde');
+      case 'coffre_piege': return un(20, 'Quelqu’un ouvre le coffre');
+      case 'cloche': b.coups = (b.coups || 0) + 1; return un(10, 'Ding !');
       case 'plaque': return un(20, 'Quelqu’un marche sur la plaque');
       case 'fil': return un(20, 'Quelqu’un passe dans la ficelle');
       case 'rail_detect': return this.wagons.length ? undefined : un(20, 'Un wagonnet passe');

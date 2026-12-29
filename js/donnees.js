@@ -4,7 +4,8 @@ function plan(ecrire) {
   const P = (t, x, y, z, o) => { blocs.push({ t, x, y, z, ...o, e: Math.max(0, courant) }); };
   const F = (t, x0, y0, z0, x1, y1, z1, o) => { for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) P(t, x, y, z, o); };
   const E = (titre, texte) => { etapes.push({ titre, texte }); courant++; };
-  ecrire(P, F, E); return { blocs, etapes };
+  const V = (x0, y0, z0, x1 = x0, y1 = y0, z1 = z0) => { for (let i = blocs.length; i--;) { const b = blocs[i]; if (b.x >= x0 && b.x <= x1 && b.y >= y0 && b.y <= y1 && b.z >= z0 && b.z <= z1) blocs.splice(i, 1); } }; // laisse un trou
+  ecrire(P, F, E, V); return { blocs, etapes };
 }
 const SOL = { deco: 1 };
 
