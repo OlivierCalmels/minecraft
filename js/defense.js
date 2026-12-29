@@ -44,10 +44,10 @@
         E('Les plaques', 'Deux devant, deux derrière.'); for (const z of [-1, 1]) F('plaque', 4, 1, z, 5, 1, z);
         E('L’habillage', 'Ferme les côtés et le dessus du passage.'); for (const z of [-1, 1]) { F('brique', 0, 1, z, 1, 4, z, M); F('brique', 8, 1, z, 9, 4, z, M); F('brique', 2, 4, z, 7, 4, z, M); } F('brique', 4, 4, 0, 5, 4, 0, M); F('brique', 0, 4, 0, 1, 4, 0, M); F('brique', 8, 4, 0, 9, 4, 0, M);
       }],
-    ['porte-code', 'Porte à code secret', 3, 'Quatre leviers, une seule combinaison. Ici, il faut baisser le 1er et le 3e, et surtout pas les deux autres.',
+    ['porte-code', 'Porte à code secret', 3, 'Quatre leviers, une seule combinaison. Ici, face à la porte, il faut baisser le 1er et le 3e en partant de la droite, et surtout pas les deux autres.',
       ['Derrière chaque levier qui doit être allumé, il y a une torche : elle bloque la porte tant que le levier est éteint.', 'Derrière chaque levier qui doit rester éteint, il y a un répéteur : il bloque la porte si on le touche.', 'Quand plus rien n’alimente la ligne, la dernière torche s’allume et ouvre la porte.'],
       ['Pour changer le code, échange les torches et les répéteurs.', 'Ajoute des leviers : chaque levier double le nombre de combinaisons.', 'À l’intérieur, un bouton suffit pour sortir.'],
-      ['La porte reste ouverte : la ligne de poudre ne touche pas la pierre du bout.'], 'Baisse le 1er et le 3e levier en partant de la gauche… vue de dehors, c’est à droite.',
+      ['La porte reste ouverte : la ligne de poudre ne touche pas la pierre du bout.'], 'Baisse le 1er et le 3e levier en partant de la droite.',
       { levier: 'Un chiffre du code.', torche: 'Ce levier doit être allumé.', repeteur: 'Ce levier doit rester éteint.', porte_fer: 'Ne s’ouvre qu’avec le bon code.', bouton: 'Pour sortir.' },
       (P, F, E) => {
         E('Le sol', 'Prévois 3 blocs de profondeur derrière le mur.'); F('brique', 0, 0, -1, 11, 0, 3);
