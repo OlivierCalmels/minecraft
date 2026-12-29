@@ -1,1 +1,19 @@
-# minecraft
+# Atelier redstone
+
+Site d'aide à la construction dans Minecraft : [oliviercalmels.github.io/minecraft](https://oliviercalmels.github.io/minecraft/).
+
+- Les éléments de redstone : portée, interactions, démonstration à toucher.
+- Les circuits de base.
+- Des constructions, avec notice 3D étape par étape ou bloc par bloc, matériel et plans par étage.
+
+## Ajouter une construction
+
+Tout le contenu est dans `js/donnees.js`. `P` pose un bloc, `F` remplit une zone, `E` commence une étape. Dimensions, matériel, plans et vignettes sont calculés.
+
+- `js/blocs.js` : blocs, textures (dessinées par le code) et modèles.
+- `js/simu.js` : simulateur de redstone, règles Java simplifiées.
+- `js/vue.js` : vue 3D. `js/app.js` : pages.
+
+Avant de publier, lancer `node outils/tester.mjs`. Il contrôle les supports, les orientations et le fonctionnement de chaque montage. Ajouter un test pour toute nouvelle machine.
+
+Site non officiel, sans lien avec Mojang ni Microsoft.
