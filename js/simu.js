@@ -149,7 +149,7 @@ class Simu {
         case 'portillon': case 'trappe': if (!b.fige) this.met(b, 'on', this.recoit(b) > 0); break;
         case 'cloche': if (this.pp(b, this.recoit(b)) && b.alim && !this.auRepos) { this.met(b, 'on', true); this.dans(10, () => this.met(b, 'on', false)); b.coups = (b.coups || 0) + 1; } break;
         case 'entonnoir': this.met(b, 'on', this.recoit(b) > 0); break;
-        case 'distributeur': case 'dropper': if (this.pp(b, Math.max(this.recoit(b), this.recoit({ x: b.x, y: b.y + 1, z: b.z }, 'd'))) && b.alim && !this.auRepos) { b.tire = !b.tire; b.tirs = (b.tirs || 0) + 1; b.flash = !b.jet; this.dans(5, () => { b.flash = false; this.change = true; }); this.change = true; if (b.tire) for (const o of this.flot(b)) { const n = this.m.get(this.k(o.x, o.y, o.z)); if (n) this.casser(n); } } break;
+        case 'distributeur': case 'dropper': if (this.pp(b, Math.max(this.recoit(b), this.recoit({ x: b.x, y: b.y + 1, z: b.z }, 'd'))) && b.alim && !this.auRepos) { b.tire = !b.tire; b.tirs = (b.tirs || 0) + 1; if (b.reserve) this.sortir(b); b.flash = !b.jet && !b.reserve; this.dans(5, () => { b.flash = false; this.change = true; }); this.change = true; if (b.tire) for (const o of this.flot(b)) { const n = this.m.get(this.k(o.x, o.y, o.z)); if (n) this.casser(n); } } break;
         case 'ampoule': if (this.pp(b, this.recoit(b)) && b.alim && !this.auRepos) this.met(b, 'on', !b.on); break;
         case 'crochet': { const d = OPP[b.at]; let on = false, n = this.v(b, d), i = 1; while (n?.t === 'fil' && i <= 41) { on ||= n.on; n = this.v(b, d, ++i); } this.met(b, 'on', !!on && n?.t === 'crochet'); break; }
       }
@@ -166,6 +166,8 @@ class Simu {
     const src = new Set(l.filter(b => this.recoit(b) > 0));
     for (const b of l) { let on = src.has(b); const ds = b.f === 'e' || b.f === 'w' ? ['e', 'w'] : ['n', 's']; for (const d of ds) for (let i = 1; i <= 8 && !on; i++) { const n = this.v(b, d, i); if (n?.t !== 'rail_prop') break; on = src.has(n); } this.met(b, 'on', on); }
   }
+  /* Distributeur rempli de wagonnets : en pose un sur le rail devant lui, si la place est libre. */
+  sortir(b) { const r = this.v(b, b.f); if (r?.t.startsWith('rail') && !this.wagons.some(w => w.z === r.z && Math.abs(w.x - r.x) < 1)) this.wagons.push({ t: 'wagon', sorti: true, x: r.x, yi: r.y, y: r.y, z: r.z, v: 0, dx: 0 }); }
   rouler() { // wagonnets le long de l'axe est-ouest
     for (const w of this.wagons) {
       let r; for (const d of [0, 1, -1]) { const q = this.m.get(this.k(Math.round(w.x), w.yi + d, w.z)); if (q?.t.startsWith('rail')) { r = q; w.yi = q.y; break; } } w.y = w.yi + (r?.pente ? Math.max(0, Math.min(1, w.x + .5 - r.x)) : 0);
@@ -173,7 +175,8 @@ class Simu {
       else {
         if (r?.t === 'rail_prop') { if (r.on) w.v = Math.sign(w.v) * Math.min(.4, Math.abs(w.v) + .06); else { const c = Math.round(w.x); if ((c - w.x) * w.v <= 0) { w.v = 0; w.x = c; } } }
         else w.v = Math.sign(w.v) * Math.max(.12, Math.abs(w.v) - .0015);
-        w.x += w.v; this.change = true;
+        const o = this.wagons.find(q => q !== w && q.z === w.z && q.yi === w.yi && (q.x - w.x) * w.v > 0 && Math.abs(q.x - w.x) <= 1 + Math.abs(w.v) && q.v * w.v <= 0); // choc : arrêtés ou face à face
+        if (o) w.v = o.v = 0; else w.x += w.v; this.change = true;
       }
       for (const b of this.m.values()) if (b.t === 'rail_detect') this.met(b, 'on', this.wagons.some(q => Math.abs(q.x - b.x) < .7 && q.z === b.z));
     }
@@ -183,6 +186,7 @@ class Simu {
     this.calme = 0;
     const un = (n, txt) => { b.fini = this.t + n; this.met(b, 'on', true); this.dans(n, () => { if (this.t >= b.fini) this.met(b, 'on', false); }); return txt; };
     switch (b.t) {
+      case 'wagon': if (!b.sorti) return; if (b.v) return 'Attends qu’il s’arrête'; this.wagons = this.wagons.filter(w => w !== b); this.change = true; return 'Wagonnet cassé : range-le dans le coffre';
       case 'levier': b.on = !b.on; return b.on ? 'Levier allumé' : 'Levier éteint';
       case 'bouton': return un(20, 'Bouton appuyé pendant 1 seconde');
       case 'coffre_piege': return un(20, 'Quelqu’un ouvre le coffre');

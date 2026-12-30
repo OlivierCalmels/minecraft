@@ -11,7 +11,7 @@ const reel = b => !b.deco && !b.auto && !BLOCS[b.t].auto;
 function mesurer(p) { const l = p.blocs.filter(b => !b.deco && !b.horsTaille && b.t !== 'courant'), k = cadre(l); return { l, a: k.a, dim: k.b.map((v, i) => v - k.a[i]) }; }
 function compter(l) {
   const m = new Map(), plus = (t, nom, n = 1) => { const o = m.get(nom) ?? { t, nom, n: 0 }; o.n += n; m.set(nom, o); };
-  for (const b of l) { if (!reel(b)) continue; if (b.t === 'dalle_eau') { plus('dalle', 'Dalle'); plus('eau', 'Eau (source)'); } else plus(b.t, BLOCS[b.t].nom); if (b.wagon) plus('wagon', 'Wagonnet'); if (b.large) plus('eau', 'Seau d’eau (dans un distributeur)'); }
+  for (const b of l) { if (!reel(b)) continue; if (b.t === 'dalle_eau') { plus('dalle', 'Dalle'); plus('eau', 'Eau (source)'); } else plus(b.t, BLOCS[b.t].nom); if (b.wagon || b.reserve) plus('wagon', 'Wagonnet', b.reserve); if (b.large) plus('eau', 'Seau d’eau (dans un distributeur)'); }
   return [...m.values()];
 }
 const piles = n => n > 64 ? ` <small>(${Math.floor(n / 64)} × 64${n % 64 ? ' + ' + n % 64 : ''})</small>` : '';

@@ -85,6 +85,6 @@ class Vue {
     const q = this.r.domElement.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((p.clientX - q.x) / q.width * 2 - 1, 1 - (p.clientY - q.y) / q.height * 2), this.cam);
     const h = ray.intersectObjects(this.o || []); let i = h.find(a => !BLOCS[a.object.userData.ref[a.faceIndex >> 1].t]?.liquide) ?? h[0];
     const b = i?.object.userData.ref[i.faceIndex >> 1]; this.choix = b && b.t !== 'wagon' ? b : null; this.maille = true;
-    let dit; if (this.choix && this.marche) dit = this.simu.toucher(this.choix); this.choisir?.(this.choix, dit); if (dit) this.dire?.(dit);
+    let dit; if (b && this.marche) dit = this.simu.toucher(b); this.choisir?.(this.choix, dit); if (dit) this.dire?.(dit);
   }
 }
