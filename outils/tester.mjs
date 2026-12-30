@@ -3,6 +3,7 @@ import fs from 'node:fs'; import vm from 'node:vm';
 const c = vm.createContext({ console });
 vm.runInContext(['blocs', 'simu', 'donnees', 'defense', 'idees', 'maison', 'loisirs'].map(f => fs.readFileSync(new URL(`../js/${f}.js`, import.meta.url), 'utf8')).join('\n') + ';Object.assign(globalThis,{BLOCS,DIRS,OPP,Simu,plan,ELEMENTS,CIRCUITS,CONSTRUCTIONS})', c);
 const { BLOCS, DIRS, OPP, Simu, plan, ELEMENTS, CIRCUITS, CONSTRUCTIONS } = c;
+if (process.argv.includes('java')) Simu.bedrock = false; // node outils/tester.mjs java
 let ko = 0; const ok = (n, v, d = '') => { if (!v) { ko++; console.log('ÉCHEC', n, d); } else console.log('OK   ', n); };
 const tout = { ...Object.fromEntries(ELEMENTS.map(e => [e.id, plan(e.demo)])), ...Object.fromEntries([...CIRCUITS, ...CONSTRUCTIONS].map(e => [e.id, plan(e.plan)])) };
 
@@ -60,7 +61,7 @@ s = S('gare-deux'); { const X = () => s.wagons.map(w => w.x) + '', sort = x => {
   sort(1); ok('gare à deux : le wagonnet sort et attend', X() === '2' && !s.wagons[0].v, X()); sort(1); ok('gare à deux : un seul à la fois', s.wagons.length === 1);
   part(2); s.go(30); sort(1); ok('gare à deux : le 2e sort pendant le trajet', s.wagons.length === 2 && s.wagons[1].x === 2 && s.wagons[0].x > 3, X()); part(2); s.go(400); ok('gare à deux : le 1er est arrivé', s.wagons[0].x === 22 && s.wagons[1].x > 20 && s.wagons[1].x <= 21.01 && !s.wagons[1].v, X());
   s.toucher(s.wagons[1]); s.toucher(s.wagons[0]); ok('gare à deux : rangés', !s.wagons.length); sort(23); part(22); s.go(400); ok('gare à deux : retour', X() === '2', X()); }
-s = S('machine-volante'); s.go(100); ok('machine au repos', s.at(0, 0, 0)?.t === 'observateur'); s.clic(0, 0, 0); s.go(300); const xs = [...s.m.values()].filter(b => b.t !== 'tete').map(b => `${b.t}@${b.x},${b.z}`); ok('machine avance jusqu’au mur', s.at(10, 0, 1)?.t === 'observateur' && s.l('slime').every(b => b.x >= 7), xs.join(' '));
+s = S('machine-volante'); s.go(100); ok('machine au repos', s.at(0, 0, 0)?.t === 'observateur'); s.clic(0, 0, 0); s.go(500); ok('machine avance jusqu’au mur', s.at(10, 0, 1)?.t === 'observateur' && s.l('slime').every(b => b.x >= 6), s.l('slime').map(b => b.x) + ' ' + s.l('observateur').map(b => b.x)); { const a = s.at(10, 0, 1); s.go(100); ok('machine arrêtée', a === s.at(10, 0, 1)); }
 // --- defense.js
 s = S('porte-geante'); { const G = () => [4, 5].every(x => [1, 2, 3].every(y => s.at(x, y, 0)?.t === 'planche')), L = () => [4, 5].every(x => [1, 2, 3].every(y => !s.at(x, y, 0))); ok('géante fermée', G()); for (const x of [4, 5]) for (const z of [-1, 1]) { s.clic(x, 1, z); s.go(10); ok('géante ouverte', L()); s.go(40); ok('géante refermée', G()); } }
 s = S('porte-code'); { const et = [0, 0, 0, 0]; let bon = 1; for (let c = 0; c < 16; c++) { for (let i = 0; i < 4; i++) if (et[i] !== (c >> i & 1)) { s.clic(i * 2, 1, -1); et[i] ^= 1; } s.go(20); if (s.at(10, 1, 0).on !== (c === 5)) bon = 0; } ok('code : une seule combinaison sur 16', bon); for (let i = 0; i < 4; i++) if (et[i]) s.clic(i * 2, 1, -1); s.go(20); s.clic(11, 1, 1); s.go(5); ok('code : bouton de sortie', s.at(10, 1, 0).on); }
@@ -69,7 +70,7 @@ s = S('porte-bibliotheque'); ok('bibliothèque fermée', s.at(3, 1, 0)?.t === 'b
 for (const [id, L, c, t] of [['trappe-secrete', 2, [3, 1, 3], 0], ['pont-escamotable', 3, [3, 1, 4], 0], ['piege-fosse', 2, [3, 1, -1], 1], ['piege-fosse', 2, [4, 1, -1], 1]]) { s = S(id); const n = () => [3, 4].flatMap(x => [...Array(L).keys()].map(z => !!s.at(x, 0, z))); ok(id + ' fermé', n().every(Boolean)); s.clic(...c); s.go(16); ok(id + ' ouvert', !n().some(Boolean)); if (!t) s.clic(...c); s.go(50); ok(id + ' refermé', n().every(Boolean)); }
 s = S('porte-sculk'); s.clic(2, 3, 0); s.go(4); ok('sculk ouvre', s.at(2, 1, 0).on); s.go(40); ok('sculk referme', !s.at(2, 1, 0).on);
 s = S('porte-jour'); ok('jour ouverte', s.at(2, 1, 0).on); s.clic(2, 3, 0); s.go(4); ok('nuit fermée', !s.at(2, 1, 0).on); s.clic(3, 2, 1); s.go(4); ok('nuit bouton', s.at(2, 1, 0).on);
-s = S('herse'); const hb = y => [1, 2, 3].every(x => s.at(x, y, 0)?.t === 'barriere'); ok('herse levée', hb(1)); s.clic(5, 1, 1); s.go(12); ok('herse baissée', hb(0) && !s.at(1, 1, 0)); s.clic(5, 1, 1); s.go(12); ok('herse relevée', hb(1));
+s = S('herse'); const hb = y => [1, 2, 3].every(x => s.at(x, y, 0)?.t === 'barriere'); ok('herse levée', hb(1)); s.clic(6, 1, 3); s.go(20); ok('herse baissée', hb(0) && !s.at(1, 1, 0)); s.clic(6, 1, 3); s.go(20); ok('herse relevée', hb(1));
 s = S('escalier-escamotable'); s.clic(-1, 1, -1); s.go(12); ok('marches sorties', [0, 1, 2, 3, 4].every(k => s.at(k, k, 2)?.t === 'planche')); s.clic(-1, 1, -1); s.go(12); ok('marches rentrées', [0, 1, 2, 3, 4].every(k => s.at(k, k, 1)?.t === 'planche'));
 s = S('escalator-wagonnet'); s.go(100); ok('wagonnet attend le bouton', s.wagons[0].x === 1 && !s.wagons[0].v); s.clic(0, 2, 0); s.go(300); ok('wagonnet en haut', s.wagons[0].x === 10 && s.wagons[0].y === 7, JSON.stringify(s.wagons)); s.clic(11, 8, 0); s.go(300); ok('wagonnet en bas', s.wagons[0].x === 1 && s.wagons[0].y === 1, JSON.stringify(s.wagons));
 s = S('propulseur'); s.clic(2, 1, 1); s.go(5); ok('propulseur', s.at(1, 2, 1)?.t === 'slime'); s.go(40); ok('propulseur retour', s.at(1, 1, 1)?.t === 'slime' && !!s.at(2, 1, 1));
@@ -138,4 +139,4 @@ s = S('tour-horloge'); s.clic(3, 15, 3); s.go(4); ok('tour horloge', s.l('lampe'
 for (const c of CONSTRUCTIONS) for (const k of ['usage', 'comment', 'conseils', 'roles', 'essai']) if (!c[k] || !Object.keys(c[k]).length) ok(c.id + ' sans ' + k, false);
 ok('identifiants uniques', new Set(CONSTRUCTIONS.map(c => c.id)).size === CONSTRUCTIONS.length); console.log(CONSTRUCTIONS.length + ' constructions');
 s = S('tour-xp'); ok('tour : chute', s.at(-9, 23, 0).t === 'eau' && s.at(0, 1, 0).t === 'dalle' && ![...Array(21)].some((_, i) => s.at(0, i + 2, 0)));
-console.log(ko ? ko + ' échec(s)' : 'Tout fonctionne.'); process.exit(ko ? 1 : 0);
+console.log('Règles ' + (Simu.bedrock ? 'Bedrock' : 'Java') + ' :'); console.log(ko ? ko + ' échec(s)' : 'Tout fonctionne.'); process.exit(ko ? 1 : 0);

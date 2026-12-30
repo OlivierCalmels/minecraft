@@ -21,12 +21,12 @@ const ELEMENTS = [
     faits: [['Portée', '15 blocs, puis plus rien'], ['Force du signal', 'de 15 à 0, −1 par bloc'], ['Vitesse', 'instantanée'], ['Monte et descend', '1 bloc à la fois, en escalier']],
     texte: ['Pose-la au sol pour relier une source à un mécanisme. Plus elle est claire, plus le signal est fort.', 'Elle alimente le bloc sous elle et ce vers quoi elle pointe. Une poudre isolée pointe dans les quatre directions.'],
     inter: ['Deux poudres côte à côte se relient toujours. Laisse un bloc d’écart entre deux circuits.', 'Un bloc plein posé au-dessus d’une marche coupe la montée.', 'Pour aller au-delà de 15 blocs, ajoute un répéteur.'],
-    piege: 'Une ligne qui longe un piston ou une lampe sans pointer vers lui ne l’active pas.',
+    piege: 'Une ligne qui longe une lampe sans pointer vers elle ne l’active pas. Un piston, si : sur PS4, le fil se tourne vers lui.',
     craft: 'Se mine sous terre (minerai de redstone, pioche en fer), surtout tout au fond.',
     essai: 'Touche le levier. La 15e poudre est encore allumée, la 16e est éteinte, et la lampe du bout aussi.',
     demo: P => { P('levier', 0, 1, 0); for (let i = 1; i <= 16; i++) P('poudre', i, 1, 0); P('lampe', 17, 1, 0); solDemo(P, 0, 0, 17, 0); } },
   { id: 'repeteur', ic: 'repeteur', nom: 'Répéteur', cat: 'Transporter', court: 'Remet le signal à 15, le retarde et ne le laisse passer que dans un sens.',
-    faits: [['Portée', 'relance le signal pour 15 blocs'], ['Retard', '0,1 à 0,4 s (clic droit pour régler)'], ['Sens', 'unique : entrée derrière, sortie devant']],
+    faits: [['Portée', 'relance le signal pour 15 blocs'], ['Retard', '0,1 à 0,4 s (L2 pour régler)'], ['Sens', 'unique : entrée derrière, sortie devant']],
     texte: ['Place-en un avant que le fil ne s’éteigne, donc tous les 15 blocs au plus.', 'Il sert aussi à décaler deux actions, par exemple deux pistons qui ne doivent pas bouger en même temps.'],
     inter: ['Il prend le courant à travers un bloc : bloc derrière alimenté = répéteur allumé.', 'Un répéteur allumé qui pointe dans son flanc le verrouille : il garde son état.'],
     piege: 'Posé à l’envers, il bloque tout. La torche mobile est du côté de l’entrée.',
@@ -72,7 +72,7 @@ const ELEMENTS = [
     essai: 'Touche la cible pour tirer une flèche.',
     demo: P => { P('cible', 0, 1, 0); P('poudre', 1, 1, 0); P('lampe', 2, 1, 0); solDemo(P, 0, 0, 2, 0); } },
   { id: 'capteur', ic: 'capteur', nom: 'Capteur de lumière', cat: 'Mesurer', court: 'Sait s’il fait jour ou nuit.',
-    faits: [['Signal', '0 à 15 selon la hauteur du soleil'], ['Mode nuit', 'clic droit dessus : il devient bleuté'], ['Condition', 'doit voir le ciel']],
+    faits: [['Signal', '0 à 15 selon la hauteur du soleil'], ['Mode nuit', 'L2 en le visant : il devient bleuté'], ['Condition', 'doit voir le ciel']],
     texte: ['En mode jour, il donne du courant quand il fait clair. En mode nuit, c’est l’inverse : idéal pour l’éclairage automatique.'],
     inter: ['Posé directement sur une lampe, il l’allume sans fil.', 'La pluie et l’orage baissent le signal.'],
     craft: '3 verres + 3 quartz + 3 dalles en bois',
@@ -116,7 +116,7 @@ const ELEMENTS = [
   { id: 'piston', ic: 'piston_collant', nom: 'Piston et piston collant', cat: 'Agir', court: 'Pousse des blocs. Le collant les ramène.',
     faits: [['Force', '12 blocs au maximum'], ['Course', '1 bloc'], ['Collant', 'ramène 1 bloc, ou un groupe collé par du slime'], ['Durée', '0,1 à 0,15 s']],
     texte: ['Alimenté, il sort sa tête et pousse ce qui est devant. Sans courant, il la rentre.', 'Il casse au passage les plantes, torches, poudres, pastèques et citrouilles : c’est la base des fermes automatiques.'],
-    inter: ['Il ne pousse pas l’obsidienne, la bedrock, ni un piston déjà sorti. En Java, il ne pousse pas non plus les coffres, fours et entonnoirs.', 'Java : un piston s’active aussi si l’espace juste au-dessus de lui reçoit du courant (la quasi-connexion).', 'Java : une impulsion très courte fait lâcher son bloc au piston collant.'],
+    inter: ['Il ne pousse pas l’obsidienne, la bedrock, ni un piston déjà sorti. Sur PS4, il pousse les coffres, fours et entonnoirs. Sur Java, non.', 'Sur PS4, un fil de poudre qui passe à côté d’un piston se tourne vers lui et l’active. Garde un bloc d’écart.', 'Beaucoup de tutoriels Java ne marchent pas sur PS4 : ils comptent sur des pistons activés à distance (« quasi-connexion ») ou qui lâchent leur bloc.'],
     piege: 'Il ne reçoit pas de courant par sa face avant.',
     craft: '3 planches + 4 cobblestones + 1 lingot de fer + 1 poudre. Collant : + 1 boule de slime.',
     essai: 'Touche le levier, deux fois. Le bloc du piston normal reste loin, l’autre revient.',
@@ -235,9 +235,9 @@ const CONSTRUCTIONS = [
     usage: 'S’allume tout seul le soir et s’éteint le matin. Éclaire un chemin et empêche les monstres d’apparaître autour.',
     comment: ['Le capteur en mode nuit envoie du courant quand le ciel s’assombrit. Il est posé sur la lampe, donc il l’alimente directement.'],
     conseils: ['Un lampadaire tous les 12 blocs environ éclaire bien un chemin.'],
-    panne: ['Il s’allume le jour : fais un clic droit sur le capteur pour le passer en mode nuit (bleuté).', 'Il ne s’allume jamais : le capteur doit voir le ciel.'],
+    panne: ['Il s’allume le jour : appuie sur L2 en visant le capteur pour le passer en mode nuit (bleuté).', 'Il ne s’allume jamais : le capteur doit voir le ciel.'],
     roles: { capteur: 'Détecte la nuit et alimente la lampe.', lampe: 'Éclaire à 15, le maximum.', barriere: 'Le poteau. Purement décoratif.', brique: 'Le socle.' },
-    plan: (P, F, E) => { E('Le poteau', 'Un socle, puis trois barrières.'); P('brique', 0, 0, 0); F('barriere', 0, 1, 0, 0, 3, 0); E('La lampe', 'Pose la lampe au sommet.'); P('lampe', 0, 4, 0); E('Le capteur', 'Pose le capteur sur la lampe, puis fais un clic droit dessus : il doit devenir bleuté.'); P('capteur', 0, 5, 0, { inv: 1 }); } },
+    plan: (P, F, E) => { E('Le poteau', 'Un socle, puis trois barrières.'); P('brique', 0, 0, 0); F('barriere', 0, 1, 0, 0, 3, 0); E('La lampe', 'Pose la lampe au sommet.'); P('lampe', 0, 4, 0); E('Le capteur', 'Pose le capteur sur la lampe, puis appuie sur L2 en le visant : il doit devenir bleuté.'); P('capteur', 0, 5, 0, { inv: 1 }); } },
 
   { id: 'four', nom: 'Four automatique', cat: 'Utile à la maison', niveau: 1, edition: 'Java et Bedrock', temps: 'court', essai: 'Touche un entonnoir pour voir où il pointe.',
     usage: 'Remplis deux coffres et pars. La viande, le sable ou le minerai cuisent sans toi, et le résultat t’attend dans un troisième coffre.',
@@ -343,7 +343,7 @@ const CONSTRUCTIONS = [
   { id: 'tour-xp', nom: 'Tour à monstres', cat: 'Fermes à XP', niveau: 3, edition: 'Java et Bedrock', temps: 'long', cout: 'Environ 18 piles de blocs', essai: 'Touche « Voir dedans », puis descends les étages avec le curseur.',
     usage: 'Se construit n’importe où, sans générateur. Zombies, squelettes et creepers tombent de haut et arrivent presque morts : un coup suffit. XP, poudre à canon, os et flèches.',
     comment: ['Tout en haut, quatre plateformes dans le noir complet font apparaître les monstres. Ils se promènent et tombent dans les rigoles.', 'L’eau les pousse vers le trou central. Ils tombent de 21,5 blocs, ce qui leur laisse un demi-cœur. Au-delà, ils mourraient en tombant et tu n’aurais pas d’XP.', 'En bas, ils se posent sur des dalles. Les entonnoirs dessous ramassent les objets.'],
-    conseils: ['Les monstres apparaissent entre 24 et 128 blocs de toi : reste en bas, tu es à la bonne distance.', 'Construis au-dessus de l’océan ou éclaire les grottes et la surface autour, sinon les monstres apparaissent ailleurs.', 'Il faut être en difficulté Facile ou plus.', 'Le toit en dalles basses évite que des monstres apparaissent dessus.', 'Le rendement est modeste : attends quelques minutes, puis frappe le groupe.'],
+    conseils: ['Reste en bas : sur PS4, les monstres apparaissent en général entre 24 et 44 blocs de toi, et tu es juste à la bonne distance.', 'Construis au-dessus de l’océan ou éclaire les grottes et la surface autour, sinon les monstres apparaissent ailleurs.', 'Il faut être en difficulté Facile ou plus.', 'Le toit en dalles basses évite que des monstres apparaissent dessus.', 'Le rendement est modeste : attends quelques minutes, puis frappe le groupe.'],
     panne: ['Aucun monstre : il reste de la lumière sur les plateformes. Il faut le noir total.', 'Ils arrivent morts : la chute est trop longue. Compte 22 blocs entre l’eau du haut et les dalles.', 'L’eau coule dans le trou : une rigole doit faire exactement 8 blocs.'],
     roles: { cobble: 'Plateformes, rigoles et conduit. Tout bloc plein convient.', eau: 'Deux sources au bout de chaque rigole.', dalle: 'En bas : amortit d’un demi-bloc et laisse passer les objets. En haut : le toit.', entonnoir: 'Ramasse les objets et les passe au coffre.', coffre: 'Deux coffres côte à côte forment un grand coffre.' },
     plan: (P, F, E) => {
@@ -387,17 +387,17 @@ const CONSTRUCTIONS = [
       E('Les rails', 'Complète la voie avec des rails normaux.'); for (let x = 3; x < 22; x++) if (x !== 12) P('rail', x, 1, 0, { f: 'e' });
     } },
 
-  { id: 'machine-volante', nom: 'Machine volante', cat: 'Machines qui avancent', niveau: 3, edition: 'Java seulement', temps: 'court', essai: 'Touche l’observateur de gauche : elle démarre et avance jusqu’à l’obsidienne.',
-    usage: 'Six blocs qui avancent tout seuls dans les airs. Sert à traverser le vide, à récolter un grand champ ou juste à s’amuser.',
-    comment: ['L’observateur de gauche envoie une impulsion dans le slime voisin. Elle active le piston du devant, qui pousse la moitié droite d’un bloc.', 'Poussé, l’observateur de droite envoie à son tour une impulsion. L’autre piston sort, attrape la moitié gauche et la ramène vers l’avant.', 'La moitié gauche a bougé, donc son observateur se déclenche, et ça recommence.'],
-    conseils: ['Pour la lancer : pose puis casse un bloc devant le visage de l’observateur de gauche.', 'Pour l’arrêter : un bloc d’obsidienne sur son chemin.', 'Elle marche dans les deux sens : l’observateur que tu déclenches en premier part à l’arrière.', 'Ne construis rien contre le slime, il l’emporterait. Au-delà de 12 blocs poussés, elle se bloque.', 'Monte dessus à l’arrêt et reste près d’un bord pour sauter.'],
-    panne: ['Elle part pendant la construction : termine par les observateurs.', 'Elle s’arrête après un pas : un des pistons n’est pas collant, ou un bloc de l’échafaudage touche encore le slime.', 'Tu joues sur Bedrock (console, mobile, Windows) : les pistons n’y ont pas le même rythme, ce plan n’est pas fait pour cette version.'],
-    roles: { observateur: 'Le moteur : chaque déplacement déclenche une impulsion.', slime: 'Conduit l’impulsion et colle les deux moitiés.', piston_collant: 'Un pousse, l’autre tire.', obsidienne: 'Le mur d’arrêt : aucun piston ne la pousse.' },
+  { id: 'machine-volante', nom: 'Machine volante', cat: 'Machines qui avancent', niveau: 3, edition: 'Java et Bedrock', essai: 'Touche l’observateur de gauche : elle démarre et avance jusqu’à l’obsidienne.',
+    usage: 'Huit blocs qui avancent tout seuls dans les airs. Sert à traverser le vide, à récolter un grand champ ou juste à s’amuser.',
+    comment: ['La machine a deux moitiés. L’observateur arrière active le piston normal, qui pousse la moitié avant d’un bloc.', 'Poussé, l’observateur avant s’active à son tour. Son piston collant attrape la moitié arrière et la ramène vers l’avant.', 'La moitié arrière a bougé, donc son observateur se déclenche, et ça recommence.'],
+    conseils: ['Pour la lancer : pose puis casse un bloc devant le visage de l’observateur arrière.', 'Pour l’arrêter : un bloc d’obsidienne sur son chemin.', 'Elle n’avance que dans un sens. Pour revenir, construis-en une deuxième, tournée de l’autre côté.', 'Ne construis rien contre le slime, il l’emporterait. Au-delà de 12 blocs poussés, elle se bloque.', 'Avec du miel à la place du slime, tu ne rebondis pas quand tu montes dessus.'],
+    panne: ['Elle part pendant la construction : termine par les observateurs.', 'Elle s’arrête après un pas : tu as inversé le piston normal et le piston collant.', 'Elle emporte l’échafaudage : enlève tous les blocs qui touchent le slime.'],
+    roles: { observateur: 'Le moteur : chaque déplacement déclenche une impulsion.', slime: 'Colle les deux moitiés.', piston: 'Pousse la moitié avant. Surtout pas collant.', piston_collant: 'Tire la moitié arrière.', obsidienne: 'Le mur d’arrêt : aucun piston ne la pousse.' },
     plan: (P, F, E) => {
-      E('En hauteur', 'Monte sur un échafaudage : la machine doit avoir du vide autour. Pose les deux blocs de slime en diagonale.'); P('slime', 1, 0, 0); P('slime', 2, 0, 1);
-      E('Les pistons', 'Un piston collant à côté de chaque slime, dans les deux cases vides du carré. Chaque tête touche le slime de sa rangée.'); P('piston_collant', 2, 0, 0, { f: 'w' }); P('piston_collant', 1, 0, 1, { f: 'e' });
-      E('Le mur d’arrêt', 'Avant de finir, pose de l’obsidienne là où la machine doit s’arrêter. Sans elle, elle ne s’arrête jamais.'); P('obsidienne', 11, 0, 1, { horsTaille: 1 });
-      E('Les observateurs', 'Un à chaque bout, visage vers l’extérieur, point rouge contre le slime. Enlève l’échafaudage qui touche la machine.'); P('observateur', 0, 0, 0, { f: 'w' }); P('observateur', 3, 0, 1, { f: 'e' });
+      E('Les slimes', 'Monte sur un échafaudage : la machine doit avoir du vide autour. Pose deux paires de slime en diagonale.'); F('slime', 0, 0, 1, 1, 0, 1); F('slime', 2, 0, 0, 3, 0, 0);
+      E('Les pistons', 'Un piston normal derrière la paire du fond, tête vers elle. Un piston collant devant l’autre paire, tête vers elle.'); P('piston', 1, 0, 0, { f: 'e' }); P('piston_collant', 2, 0, 1, { f: 'w' });
+      E('Le mur d’arrêt', 'Avant de finir, pose de l’obsidienne là où la machine doit s’arrêter. Sans elle, elle ne s’arrête jamais.'); F('obsidienne', 11, 0, 0, 11, 0, 1, { horsTaille: 1 });
+      E('Les observateurs', 'Un dans chaque coin vide, visage vers l’extérieur, point rouge contre le piston. Enlève l’échafaudage qui touche la machine.'); P('observateur', 0, 0, 0, { f: 'w' }); P('observateur', 3, 0, 1, { f: 'e' });
     } },
 ];
 if (typeof module !== 'undefined') module.exports = { plan, ELEMENTS, CIRCUITS, CONSTRUCTIONS };

@@ -1,4 +1,4 @@
-/* Petit simulateur de redstone (règles Java, simplifiées). Une étape = 1 tick de jeu = 1/20 s. */
+/* Petit simulateur de redstone, simplifié. Règles Bedrock (PS4) par défaut ; Simu.bedrock = false pour celles de Java. Une étape = 1 tick de jeu = 1/20 s. */
 class Simu {
   constructor(blocs) {
     this.m = new Map(); this.t = 0; this.ev = []; this.wagons = [];
@@ -35,6 +35,7 @@ class Simu {
         if (['poudre', 'levier', 'bouton', 'plaque', 'torche', 'bloc_redstone', 'comparateur', 'cible', 'capteur', 'sculk', 'rail_detect', 'crochet'].includes(n.t)) r[d] = 'plat';
         else if (n.t === 'repeteur' && (n.f === d || n.f === OPP[d])) r[d] = 'plat';
         else if (n.t === 'observateur' && n.f === d) r[d] = 'plat';
+        else if (Simu.bedrock && (n.t === 'piston' || n.t === 'piston_collant')) r[d] = 'plat'; // Bedrock : le fil se tourne vers un piston voisin
       }
       if (!r[d] && !plafond && n && (this.cond(n) || ['verre', 'observateur', 'piston', 'dalle'].includes(n.t)) && this.m.get(this.k(b.x + x, b.y + 1, b.z + z))?.t === 'poudre') r[d] = 'haut';
       if (!r[d] && !this.cond(n) && this.m.get(this.k(b.x + x, b.y - 1, b.z + z))?.t === 'poudre') r[d] = 'plat';
@@ -89,7 +90,7 @@ class Simu {
   /* Blocs entraînés par un piston. null = trop lourd ou bloqué. */
   groupe(dep, d, piston) {
     const l = new Set(), casse = new Set(), pile = [dep];
-    const libre = n => !BLOCS[n.t].fixe && n !== piston && !n.ext && !(n.mv >= this.t) && !(n.occupe >= this.t);
+    const libre = n => !(BLOCS[n.t].fixe && !(Simu.bedrock && ['coffre', 'coffre_piege', 'tonneau', 'four', 'entonnoir', 'distributeur', 'dropper', 'capteur', 'sculk'].includes(n.t))) && n !== piston && !n.ext && !(n.mv >= this.t) && !(n.occupe >= this.t);
     while (pile.length) {
       const b = pile.pop(); if (l.has(b)) continue;
       if (BLOCS[b.t].casse) { casse.add(b); continue; }
@@ -110,7 +111,12 @@ class Simu {
   casser(b) { this.m.delete(this.k(b.x, b.y, b.z)); this.change = true; const h = this.v(b, 'u'); if (b.t === 'canne' && h?.t === 'canne') this.casser(h); (this.recolte ??= []).push(b.t); }
   piston(b) {
     const haut = { x: b.x, y: b.y + 1, z: b.z };
-    const veut = this.recoit(b, b.f) > 0 || (b.f !== 'u' && this.recoit(haut, 'd') > 0); // deuxième test : quasi-connexion (Java)
+    let veut = this.recoit(b, b.f) > 0 || (!Simu.bedrock && b.f !== 'u' && this.recoit(haut, 'd') > 0); // deuxième test : quasi-connexion (Java)
+    if (Simu.bedrock) { // départ retardé de 2 ticks, et la course va toujours au bout, même sur une impulsion très courte
+      if (veut && !b.ext && !b.pret) { b.pret = this.t + 2; this.dans(2, () => { }); }
+      if (!b.ext && b.pret) { if (this.t < b.pret) return; veut = true; b.pret = 0; }
+      if (b.ext && !veut && this.t - b.dep < 4) { this.dans(1, () => { }); return; }
+    }
     const [x, y, z] = DIRS[b.f];
     if (b.occupe >= this.t && !b.ext) return;
     if (veut && !b.ext) {
@@ -122,7 +128,7 @@ class Simu {
       this.m.delete(this.k(b.x + x, b.y + y, b.z + z)); b.ext = false; b.occupe = this.t + 2; this.change = true;
       const n = this.v(b, b.f, 2);
       // Impulsion trop courte : le bloc est encore en mouvement, le piston collant le lâche.
-      if (b.t === 'piston_collant' && n && !(n.par === b && n.mv >= this.t) && !BLOCS[n.t].casse) { const g = this.groupe(n, OPP[b.f], b); if (g) this.bouge(g, OPP[b.f], b); }
+      if (b.t === 'piston_collant' && n && (Simu.bedrock || !(n.par === b && n.mv >= this.t)) && !BLOCS[n.t].casse) { const g = this.groupe(n, OPP[b.f], b); if (g) this.bouge(g, OPP[b.f], b); }
     }
   }
   pas() {
@@ -149,7 +155,7 @@ class Simu {
         case 'portillon': case 'trappe': if (!b.fige) this.met(b, 'on', this.recoit(b) > 0); break;
         case 'cloche': if (this.pp(b, this.recoit(b)) && b.alim && !this.auRepos) { this.met(b, 'on', true); this.dans(10, () => this.met(b, 'on', false)); b.coups = (b.coups || 0) + 1; } break;
         case 'entonnoir': this.met(b, 'on', this.recoit(b) > 0); break;
-        case 'distributeur': case 'dropper': if (this.pp(b, Math.max(this.recoit(b), this.recoit({ x: b.x, y: b.y + 1, z: b.z }, 'd'))) && b.alim && !this.auRepos) { b.tire = !b.tire; b.tirs = (b.tirs || 0) + 1; if (b.reserve) this.sortir(b); b.flash = !b.jet && !b.reserve; this.dans(5, () => { b.flash = false; this.change = true; }); this.change = true; if (b.tire) for (const o of this.flot(b)) { const n = this.m.get(this.k(o.x, o.y, o.z)); if (n) this.casser(n); } } break;
+        case 'distributeur': case 'dropper': if (this.pp(b, Math.max(this.recoit(b), Simu.bedrock ? 0 : this.recoit({ x: b.x, y: b.y + 1, z: b.z }, 'd'))) && b.alim && !this.auRepos) { b.tire = !b.tire; b.tirs = (b.tirs || 0) + 1; if (b.reserve) this.sortir(b); b.flash = !b.jet && !b.reserve; this.dans(5, () => { b.flash = false; this.change = true; }); this.change = true; if (b.tire) for (const o of this.flot(b)) { const n = this.m.get(this.k(o.x, o.y, o.z)); if (n) this.casser(n); } } break;
         case 'ampoule': if (this.pp(b, this.recoit(b)) && b.alim && !this.auRepos) this.met(b, 'on', !b.on); break;
         case 'crochet': { const d = OPP[b.at]; let on = false, n = this.v(b, d), i = 1; while (n?.t === 'fil' && i <= 41) { on ||= n.on; n = this.v(b, d, ++i); } this.met(b, 'on', !!on && n?.t === 'crochet'); break; }
       }
@@ -205,4 +211,5 @@ class Simu {
     }
   }
 }
+Simu.bedrock = true;
 if (typeof module !== 'undefined') module.exports = { Simu };
