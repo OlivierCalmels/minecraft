@@ -91,6 +91,7 @@ const BLOCS = {
   tableau: { nom: 'Tableau', en: 'Painting', casse: 1 },
   panneau: { nom: 'Panneau', en: 'Sign', casse: 1 },
   balise: { nom: 'Balise', en: 'Beacon', fixe: 1 },
+  magnetite: { nom: 'Magnétite', en: 'Lodestone', plein: 1, c: 1 },
   rayon: { nom: 'Rayon de la balise', en: 'Beacon beam', auto: 1 },
   vitrail: { nom: 'Verre coloré', en: 'Stained Glass' },
   portail: { nom: 'Portail du Nether', en: 'Nether Portal', auto: 1, fixe: 1 },
@@ -146,6 +147,7 @@ function dessinerAtlas() {
   const fer = t => { t.bruit(['#d2d5d8', '#cbced2', '#d9dcde']); t.cadre('#eef0f1', '#9a9ea3'); };
   tuile('pierre', t => t.bruit(PIERRE));
   tuile('cobble', cobble);
+  tuile('magnetite', t => { t.bruit(['#8b8e92', '#84878b', '#94979b']); t.cadre('#b4b7ba', '#55585c'); t.p(4, 4, '#55585c', 8, 8); t.p(5, 5, '#a3a6a9', 6, 6); t.p(7, 6, '#3d4044', 2, 4); t.p(6, 7, '#3d4044', 4, 2); });
   tuile('brique', t => { t.bruit(PIERRE); for (const [x, y, w] of [[0, 0, 16], [0, 8, 8], [8, 8, 8]]) t.cadre('#a5a8ab', '#54575a', x, y, w, 8); });
   tuile('planche', planches);
   tuile('terre', t => t.bruit(['#7e5b3c', '#896545', '#745236', '#92704e']));
