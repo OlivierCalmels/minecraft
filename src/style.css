@@ -1,6 +1,6 @@
-@font-face{font-family:Pixel;src:url(polices/jersey-15-latin-400-normal.woff2);font-display:swap}
-@font-face{font-family:Atkinson;src:url(polices/atkinson-hyperlegible-latin-400-normal.woff2);font-weight:400;font-display:swap}
-@font-face{font-family:Atkinson;src:url(polices/atkinson-hyperlegible-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Pixel;src:url(/polices/jersey-15-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Atkinson;src:url(/polices/atkinson-hyperlegible-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Atkinson;src:url(/polices/atkinson-hyperlegible-latin-700-normal.woff2);font-weight:700;font-display:swap}
 :root{color-scheme:light dark;--fond:light-dark(#e9edef,#17191c);--carte:light-dark(#fff,#22262a);--encre:light-dark(#1b2024,#eceff1);--doux:light-dark(#4d585f,#a9b4bb);--trait:light-dark(#c3ccd1,#3b4248);
 --red:light-dark(#b3150f,#ff6a57);--sur-red:light-dark(#fff,#2a0805);--case:light-dark(#c9ced1,#33383d);--clair:light-dark(#f4f6f7,#4c545b);--sombre:light-dark(#8b9499,#101214);--eteint:light-dark(#8f6a67,#4d2320);
 --ciel1:light-dark(#8fc1e3,#1d2b3a);--ciel2:light-dark(#dcecf4,#33475a);--pr-fond:var(--carte);--pr-encre:var(--encre);--pr-accent:var(--red);--pr-accent-encre:var(--sur-red)}

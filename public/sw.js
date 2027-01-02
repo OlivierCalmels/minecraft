@@ -4,12 +4,7 @@
 const NOM = 'minecraft'; // unique : tous les sites de oliviercalmels.github.io partagent le même stockage
 // Tous les fichiers du site. Un dossier s'écrit « dossier/ », pas « dossier/index.html ».
 const FICHIERS = [
-  './', '404.html', 'impression.css', 'parametres.js',
-  'qrcode.js', 'manifest.webmanifest', 'style.css', 'js/app.js',
-  'js/blocs.js', 'js/donnees.js', 'js/defense.js', 'js/idees.js', 'js/maison.js', 'js/loisirs.js', 'js/simu.js', 'js/vue.js',
-  'lib/LICENSE-three.txt', 'lib/OrbitControls.js', 'lib/three.min.js', 'polices/LICENCE-atkinson.txt',
-  'polices/LICENCE-jersey.txt', 'polices/atkinson-hyperlegible-latin-400-normal.woff2', 'polices/atkinson-hyperlegible-latin-700-normal.woff2', 'polices/jersey-15-latin-400-normal.woff2',
-  'icons/icone-192.png', 'icons/icone-512.png', 'outils/tester.mjs'
+  './' // liste complète écrite à la construction (vite.config.ts)
 ].map(f => new URL(f, self.registration.scope).href);
 
 const CACHE = NOM, MODE = NOM + '-mode';

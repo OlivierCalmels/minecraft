@@ -1,8 +1,7 @@
 // Vérifie que chaque montage fonctionne dans le simulateur : node outils/tester.mjs
-import fs from 'node:fs'; import vm from 'node:vm';
-const c = vm.createContext({ console });
-vm.runInContext(['blocs', 'simu', 'donnees', 'defense', 'idees', 'maison', 'loisirs'].map(f => fs.readFileSync(new URL(`../js/${f}.js`, import.meta.url), 'utf8')).join('\n') + ';Object.assign(globalThis,{BLOCS,DIRS,OPP,Simu,plan,ELEMENTS,CIRCUITS,CONSTRUCTIONS})', c);
-const { BLOCS, DIRS, OPP, Simu, plan, ELEMENTS, CIRCUITS, CONSTRUCTIONS } = c;
+import { BLOCS, DIRS, OPP } from '../src/jeu/blocs.js';
+import { CIRCUITS, CONSTRUCTIONS, ELEMENTS, plan } from '../src/jeu/montages.js';
+import { Simu } from '../src/jeu/simu.js';
 if (process.argv.includes('java')) Simu.bedrock = false; // node outils/tester.mjs java
 let ko = 0; const ok = (n, v, d = '') => { if (!v) { ko++; console.log('ÉCHEC', n, d); } else console.log('OK   ', n); };
 const tout = { ...Object.fromEntries(ELEMENTS.map(e => [e.id, plan(e.demo)])), ...Object.fromEntries([...CIRCUITS, ...CONSTRUCTIONS].map(e => [e.id, plan(e.plan)])) };

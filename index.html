@@ -9,13 +9,11 @@
 <meta property="og:image" content="https://oliviercalmels.github.io/minecraft/apercu.jpg">
 <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e9edef" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icone-192.png"><link rel="apple-touch-icon" href="icons/icone-192.png">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="impression.css" media="print">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icone-192.png"><link rel="apple-touch-icon" href="/icons/icone-192.png">
 </head><body>
-<header class="tete"><a href="#/">Atelier redstone</a><nav id="menu" aria-label="Principal"><a href="#/">Accueil</a><a href="#/elements">Éléments</a><a href="#/circuits">Circuits</a><a href="#/constructions">Constructions</a></nav></header>
-<main id="page" tabindex="-1"><noscript>Cette page a besoin de JavaScript.</noscript></main>
-<footer><p>Site personnel, non officiel. Il n’est ni approuvé par Mojang ou Microsoft, ni associé à eux. Les textures sont dessinées pour ce site.</p><p>Les montages sont pensés pour Minecraft sur PS4 (édition Bedrock). La simulation suit ses règles, en simplifié : elle ne montre ni les objets, ni les monstres, ni la pousse, ni les dégâts des explosions.</p></footer>
-<script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script>
-<script src="js/blocs.js"></script><script src="js/simu.js"></script><script src="js/donnees.js"></script><script src="js/defense.js"></script><script src="js/idees.js"></script><script src="js/maison.js"></script><script src="js/loisirs.js"></script><script src="js/vue.js"></script><script src="js/app.js"></script>
-<script src="parametres.js" data-depot="OlivierCalmels/minecraft"></script>
+<!-- Ici et non dans <head> : doit passer après le style du site, que Vite ajoute en fin de <head>. -->
+<link rel="stylesheet" href="/impression.css" media="print">
+<div id="root"><noscript>Cette page a besoin de JavaScript.</noscript></div>
+<script type="module" src="/src/main.tsx"></script>
+<script src="/parametres.js" data-depot="OlivierCalmels/minecraft"></script>
 </body></html>
