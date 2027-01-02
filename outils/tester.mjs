@@ -138,5 +138,5 @@ s = S('phare-raye'); s.clic(4, 14, 4); s.go(4); ok('phare rayé', s.l('lampe')[0
 s = S('tour-horloge'); s.clic(3, 15, 3); s.go(4); ok('tour horloge', s.l('lampe')[0].on);
 for (const c of CONSTRUCTIONS) for (const k of ['usage', 'comment', 'conseils', 'roles', 'essai']) if (!c[k] || !Object.keys(c[k]).length) ok(c.id + ' sans ' + k, false);
 ok('identifiants uniques', new Set(CONSTRUCTIONS.map(c => c.id)).size === CONSTRUCTIONS.length); console.log(CONSTRUCTIONS.length + ' constructions');
-s = S('tour-xp'); ok('tour : chute', s.at(-9, 23, 0).t === 'eau' && s.at(0, 1, 0).t === 'dalle' && ![...Array(21)].some((_, i) => s.at(0, i + 2, 0)));
+s = S('tour-xp'); ok('tour : toit opaque', [...Array(400)].every((_, i) => s.at(i % 20 - 10, 26, (i / 20 | 0) - 10)?.t === 'cobble')); ok('tour : chute', s.at(-9, 23, 0).t === 'eau' && s.at(0, 1, 0).t === 'dalle' && ![...Array(21)].some((_, i) => s.at(0, i + 2, 0)));
 console.log('Règles ' + (Simu.bedrock ? 'Bedrock' : 'Java') + ' :'); console.log(ko ? ko + ' échec(s)' : 'Tout fonctionne.'); process.exit(ko ? 1 : 0);
