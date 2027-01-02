@@ -1,3 +1,5 @@
+import { BLOCS } from './blocs.js';
+import { CONSTRUCTIONS, SOL } from './donnees.js';
 /* Intérieur, jardin et bâtiments. serie() et ses outils servent aussi à loisirs.js.
    Dans ces plans, poser un bloc à une place déjà prise remplace l'ancien. */
 const LETTRES = { B: 'blanc_b', N: 'noir_b', R: 'rouge_b', J: 'jaune_b', U: 'bleu_b', G: 'gris_b', O: 'orange_b', T: 'vert_b', M: 'rose_b', V: 'verre', W: 'vitrail', S: 'sombre', C: 'planche', L: 'buche', Q: 'brique', K: 'cobble', P: 'pierre', H: 'herbe', E: 'eau', F: 'feuilles', X: 'barriere', I: 'fer', Z: 'laine', D: 'sable', A: 'lampe', Y: 'foin' };
@@ -153,3 +155,4 @@ serie('Maisons et bâtiments', [
   ['yourte', 'Yourte', 1, 'Une tente ronde et basse, chaude et colorée.', 'Des murs de laine, une bande de couleur, et un trou au sommet pour la fumée.', 'Pose des tapis partout à l’intérieur.', { laine: 'Murs et toit.', bleu_b: 'La bande décorative.' },
     ({ P, F, E, V, disque }) => { E('Le sol', 'Un disque de bois, recouvert de tapis.'); disque('planche', 4, 0, 4, 4.3); disque('tapis', 4, 1, 4, 2.9); E('Les murs', 'Un anneau de laine, une bande bleue au-dessus.'); disque('laine', 4, 1, 4, 4.3, MUR, 1); disque('bleu_b', 4, 2, 4, 4.3, MUR, 1); V(4, 1, 8, 4, 2, 8); P('porte_bois', 4, 1, 8, { f: 's' }); E('Le toit', 'Deux anneaux qui rétrécissent, ouverts au centre.'); disque('laine', 4, 3, 4, 3.8, MUR, 1); disque('laine', 4, 4, 4, 2.9, MUR, 1); E('Le foyer', 'Un feu de camp sous l’ouverture, un lit et un coffre.'); P('brique', 4, 0, 4); P('feu', 4, 1, 4); P('lit', 2, 1, 3, { f: 's' }); P('coffre', 6, 1, 4, { f: 'w' }); }],
 ]);
+export { MUR, OUVERT, serie };

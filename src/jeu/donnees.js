@@ -400,4 +400,4 @@ const CONSTRUCTIONS = [
       E('Les observateurs', 'Un dans chaque coin vide, visage vers l’extérieur, point rouge contre le piston. Enlève l’échafaudage qui touche la machine.'); P('observateur', 0, 0, 0, { f: 'w' }); P('observateur', 3, 0, 1, { f: 'e' });
     } },
 ];
-if (typeof module !== 'undefined') module.exports = { plan, ELEMENTS, CIRCUITS, CONSTRUCTIONS };
+export { CIRCUITS, CONSTRUCTIONS, ELEMENTS, plan, SOL };

@@ -1,3 +1,4 @@
+import { BLOCS, DIRS, OPP } from './blocs.js';
 /* Petit simulateur de redstone, simplifié. Règles Bedrock (PS4) par défaut ; Simu.bedrock = false pour celles de Java. Une étape = 1 tick de jeu = 1/20 s. */
 class Simu {
   constructor(blocs) {
@@ -212,4 +213,4 @@ class Simu {
   }
 }
 Simu.bedrock = true;
-if (typeof module !== 'undefined') module.exports = { Simu };
+export { Simu };

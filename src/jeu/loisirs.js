@@ -1,3 +1,5 @@
+import { SOL } from './donnees.js';
+import { MUR, OUVERT, serie } from './maison.js';
 /* Machines, pièges, élevages, jeux et véhicules. Utilise serie() de maison.js. */
 {
   const REPOS = { deco: 0 };

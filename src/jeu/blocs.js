@@ -407,4 +407,4 @@ function orientation(b) {
   if (b.t === 'capteur') return b.inv ? 'Mode nuit (bleuté)' : 'Mode jour';
   return i.f ? `${i.f} ${VERS[b.f ?? (b.t === 'entonnoir' ? 'd' : 's')]}` + (b.t === 'repeteur' ? `, réglé sur ${b.delai ?? 1}` : '') + (b.inv && b.t.startsWith('escalier') ? ', à l’envers' : '') + (b.t === 'comparateur' ? (b.moins ? ', mode soustraction' : ', mode comparaison') : '') : '';
 }
-if (typeof module !== 'undefined') module.exports = { BLOCS, DIRS, OPP, orientation };
+export { ATLAS, BLOCS, DIRS, OPP, dessinerAtlas, mailler, orientation };

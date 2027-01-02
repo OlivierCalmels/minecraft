@@ -1,3 +1,4 @@
+import { CONSTRUCTIONS } from './donnees.js';
 /* Idées simples : signaux lumineux, cachettes, trajets, petites décorations et ateliers. */
 {
   const J = 'Java et Bedrock', M = { mur: 1 }, REGARDE = 'Touche un bloc pour savoir à quoi il sert.';

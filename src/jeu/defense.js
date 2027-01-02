@@ -1,3 +1,4 @@
+import { CONSTRUCTIONS } from './donnees.js';
 /* Portes secrètes, escalators, TNT, tours, défense, maisons et décorations. Mêmes conventions que donnees.js. */
 {
   const J = 'Java et Bedrock', JAVA = 'Java', M = { mur: 1 };

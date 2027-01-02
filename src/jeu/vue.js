@@ -1,3 +1,7 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { BLOCS, dessinerAtlas, mailler } from './blocs.js';
+import { Simu } from './simu.js';
 /* Vue 3D : dessine un montage, le fait tourner, choisit un bloc, anime la simulation. */
 const matieres = () => { const t = new THREE.CanvasTexture(dessinerAtlas()); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
   return [new THREE.MeshBasicMaterial({ map: t, vertexColors: true, alphaTest: .5, side: THREE.DoubleSide }), new THREE.MeshBasicMaterial({ map: t, vertexColors: true, transparent: true, opacity: .68, depthWrite: false, side: THREE.DoubleSide })]; };
@@ -39,7 +43,7 @@ class Vue {
     this.boite = boite; this.choisir = choisir; this.dire = dire;
     this.r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); this.r.setPixelRatio(Math.min(2, devicePixelRatio)); this.r.setClearColor(0, 0);
     boite.prepend(this.r.domElement); this.r.domElement.setAttribute('role', 'img');
-    this.s = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(38, 1, .1, 900); this.c = new THREE.OrbitControls(this.cam, this.r.domElement);
+    this.s = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(38, 1, .1, 900); this.c = new OrbitControls(this.cam, this.r.domElement);
     Object.assign(this.c, { enableDamping: true, dampingFactor: .12, autoRotate: !!tourne, autoRotateSpeed: .8 }); this.c.addEventListener('change', () => { this.sale = true; this.nord?.(this.c.getAzimuthalAngle()); }); this.c.addEventListener('start', () => { this.c.autoRotate = false; });
     this.mats = matieres(); this.lent = false; this.reste = 0;
     this.trait = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true })); this.neufs = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffe14a })); this.trait.renderOrder = 5; this.neufs.renderOrder = 4; this.s.add(this.trait, this.neufs);
@@ -88,3 +92,4 @@ class Vue {
     let dit; if (b && this.marche) dit = this.simu.toucher(b); this.choisir?.(this.choix, dit); if (dit) this.dire?.(dit);
   }
 }
+export { cadre, Photo, Vue };
